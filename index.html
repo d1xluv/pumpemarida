@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti, Mi Amorcito 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="inicio" class="pantalla">
+
+    <h1 class="titulo">Para la Persona Más Especial 🤍</h1>
+
+    <button class="boton" onclick="empezar()">
+        Abrir Sorpresa ✨
+    </button>
+
+</div>
+
+
+<div id="contenido" class="pantalla oculto">
+
+<audio id="musica" src="musica.mp3" loop></audio>
+
+<h2 class="subtitulo">Feliz Cumpleaños, Mi Amor del Alma 🎂</h2>
+
+<div class="tarta">
+    🎂
+    <div class="gatitos">
+        <img src="fotos/flamenca.gif" alt="Flamencas bailando" class="flamenca">
+    </div>
+</div>
+
+
+<div class="menu">
+
+<button onclick="mostrar('carta'); escribirCarta();">💌 Carta</button>
+<button onclick="mostrar('fotos')">📸 Fotos</button>
+<button onclick="mostrar('mensaje')">🎁 coso</button>
+
+</div>
+
+
+<div id="carta" class="tarjeta seccion oculto">
+
+<h3>Mi Carta Para Ti 🤍</h3>
+
+<p id="cartaTexto">
+    AMORCITO ES TUPUMPE NUMERO 24 Y EL SEGUNDO QUE PASAMOS JUNTOS TE AMO INFINITO Y QUIERO QUE SEPAS QUE ESTE AÑO ME HAS DADO DE TODO TANTO FELICIDAD COMO APOYO TODO LO QUE NECESITO TODO LO QUE HE AÑORADO DURANTE MUCHO TIEMPO LO TENGO EN TI PORQUE NO PUEDO ESTAR MAS FELIZ DE TENERTE CONMIGO AMOR ESTE DIA QUIERO QUE SEA ESPECIAL PARA TI PORQUE PARA MI SI LO ES Y ES SUPER IMPORTANTE Y QUIERO QUE SEPAS QUE DIOS ESTA CONTIGO EN TODO MOMENTO Y TE ESTA AYUDANDO MI VIDA , TE QUIERO DECIR QUE DIOS TE BENDIGA EN MUCHISIMAS COSAS Y QUE ESTES CONTENTA DE SER QUIEN ERES Y EN QUE TE CONVIERTES NECESITO ESTAR CONTIGO CADA DIA MAS Y CADA AÑO QUE PASE CONTIGO ME SIENTO MAS AFORTUNADO QUIERO QUE TENGAS ESTA CARTA CONTIGO SIEMPRE PORQUE TE AMO INFINITO Y NECESITO ESTAR CONTIGO CONSTANTEMENTE MI BEBE PRECIOSO CADA VEZ QUE ESTOY CONTIGO ME DOY CUENTA QUE QUIERO CASARME CONTIGO CADA VEZ MAS PRONTO Y QUE TENEMOS QUE ESTAR JUNTITOS PORQUE SOMOS GATITOS ENAMORADITOS , QUIERO QUE SEPAS QUE HE HABLADO CON EL MONITO MANGUITIO Y TE HA DICHO QUE VAS A TENER UN PUMPE MARAVILLOSO MI HAMSTER GOLONDRINADO TE MEGA AMO IUNFINITO Y TE ADORO MI BICHITO. VIEJO 
+</p>
+
+</div>
+
+
+<div id="fotos" class="tarjeta seccion oculto">
+
+<h3>como empezo y como acabamos con un hijo rosa 
+</h3>
+<img src="fotos/foto1.jpg">
+<img src="fotos/foto2.jpg">
+
+</div>
+
+
+<div id="mensaje" class="tarjeta seccion oculto">
+
+<h3>Para Ti 🎈 baluns </h3>
+
+<p>
+Gracias por hacerme tan feliz.  
+Eres mi persona favorita 🤍✨
+</p>
+
+</div>
+
+</div>
+
+<script>
+/* =======================
+   FUNCIÓN ABRIR SORPRESA
+======================= */
+function empezar() {
+    document.getElementById("inicio").classList.add("oculto");
+    document.getElementById("contenido").classList.remove("oculto");
+
+    let musica = document.getElementById("musica");
+
+    if (musica) {
+        musica.volume = 0;
+        musica.play();
+
+        let v = 0;
+        let fade = setInterval(() => {
+            if (v < 0.5) {
+                v += 0.05;
+                musica.volume = v;
+            } else {
+                clearInterval(fade);
+            }
+        }, 200);
+    }
+}
+
+/* =======================
+   MOSTRAR SECCIONES
+======================= */
+function mostrar(id) {
+    let secciones = document.querySelectorAll(".seccion");
+    secciones.forEach(sec => sec.classList.add("oculto"));
+
+    document.getElementById(id).classList.remove("oculto");
+
+    if(id === 'carta') {
+        escribirCarta();
+    }
+}
+
+/* =======================
+   CARTA ANIMADA
+======================= */
+const texto = "Amor mío, eres lo mejor que me ha pasado. Gracias por existir. Te amo con todo mi corazón 🤍✨";
+let i = 0;
+
+function escribirCarta() {
+    const p = document.getElementById("cartaTexto");
+    if(i === 0) p.innerHTML = ""; // reinicia si vuelves a abrir
+    if (i < texto.length) {
+        p.innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribirCarta, 50);
+    } else {
+        i = 0; // reinicia para la próxima vez
+    }
+}
+
+/* =======================
+   CORAZONES FLOTANDO
+======================= */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.innerHTML = "🤍";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+
+}, 600);
+</script>
+
+
+</body>
+</html>

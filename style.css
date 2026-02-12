@@ -1,0 +1,141 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(#fffaf0, #fdf6e3);
+    color: #5a4a2f;
+}
+
+/* Pantallas */
+
+.pantalla {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Títulos */
+
+.titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    color: #c9a24d;
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    font-size: 36px;
+    color: #b8963b;
+}
+
+/* Botones */
+
+.boton,
+.menu button {
+    background: linear-gradient(135deg,#d4af37,#f5e6a1);
+    border: none;
+    padding: 15px 30px;
+    margin: 10px;
+    border-radius: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #5a4a2f;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    transition: .3s;
+}
+
+.boton:hover,
+.menu button:hover {
+    transform: scale(1.05);
+}
+
+/* Ocultar */
+
+.oculto {
+    display: none;
+}
+
+/* Tarta */
+
+.tarta {
+    font-size: 90px;
+    margin: 30px;
+    display: flex;
+    justify-content: center; /* centra horizontal */
+    align-items: center;     /* centra vertical si quieres */
+    flex-direction: column;  /* tarta arriba, GIF abajo */
+}
+
+.gatitos {
+    font-size: 45px;
+    animation: bailar 1s infinite alternate;
+}
+
+@keyframes bailar {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(8deg); }
+}
+
+/* Tarjetas */
+
+.tarjeta {
+    background: white;
+    width: 80%;
+    max-width: 700px;
+    padding: 30px;
+    margin: 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+/* Texto */
+
+.tarjeta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #c9a24d;
+}
+
+.tarjeta p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Fotos */
+
+img {
+    width: 200px;
+    border-radius: 15px;
+    margin: 10px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: float 4s linear;
+    color: #d4af37;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+
+.flamenca {
+    width: 400px; /* tamaño grande */
+    animation: bailar 1s infinite alternate;
+}
+
+@keyframes bailar {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+}
